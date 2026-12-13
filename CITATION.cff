@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: 若在论文、报告或项目中引用本仓库，请使用以下条目。
+title: "城市结构 · Urban Fabric：城市建筑字段规范与示例数据集"
+type: dataset
+authors:
+  - name: chloe586321
+version: 0.1.1
+date-released: 2026-12-14
+license: Apache-2.0
+url: https://github.com/chloe586321/urban-fabric
+repository-code: https://github.com/chloe586321/urban-fabric
+abstract: 面向城市建筑的结构化字段规范、24 条示例数据与零依赖校验工具，用于统一城市肌理、地标与街景信息的记录口径。
+keywords:
+  - 城市建筑
+  - 城市肌理
+  - urban planning
+  - dataset
+  - GIS

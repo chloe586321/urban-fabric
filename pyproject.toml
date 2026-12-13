@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urban-fabric"
+version = "0.1.1"
+description = "城市建筑工具包与数据集：字段规范、示例数据与零依赖校验工具"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "chloe586321" }]
+keywords = ["architecture", "urban-planning", "dataset", "gis"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+
+[project.urls]
+Homepage = "https://github.com/chloe586321/urban-fabric"
+Changelog = "https://github.com/chloe586321/urban-fabric/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+# 本项目只分发脚本与数据，不打包为库
+py-modules = []

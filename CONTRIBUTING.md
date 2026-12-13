@@ -7,10 +7,11 @@
 1. 一个 PR 只做一件事：加一个城市的数据，或修一类字段问题，不要混在一起。
 2. 条目请选**有公开来源**的建筑，避免主观评价类描述。
 3. 坐标系必须是 WGS-84。若是高德（GCJ-02）或百度（BD-09）来源，先转换，并在 PR 描述里写明转换方式。
-4. 提交前本地跑一遍校验：
+4. 提交前本地跑一遍校验与测试：
 
 ```bash
 python scripts/validate.py data/samples/buildings.csv
+python -m unittest discover -s tests -v
 ```
 
 CI 会重复执行同样的检查，报错会直接挡住合并。

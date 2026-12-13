@@ -2,6 +2,22 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.1] - 2026-12-14
+
+### 新增
+
+- 机器可读 schema `data/schema.json`（JSON Schema draft-07），描述单条记录的类型、枚举与取值范围
+- 单元测试 `tests/test_validate.py`：12 个用例，覆盖重复 id、空 id、非法枚举、坐标越界、年代越界、高度异常、缺列与多余列
+- CI 增加测试步骤，校验与测试串行执行，任一失败即阻断
+- 工程配套：`pyproject.toml`（元数据与 Python 版本约束）、`CITATION.cff`（引用格式）、`SECURITY.md`（安全与敏感数据处理）、`CODE_OF_CONDUCT.md`（行为准则）
+- 协作配套：`.github/PULL_REQUEST_TEMPLATE.md`、Issue 表单（问题反馈 / 功能建议）
+- README 增补目录、CI 徽章、数据范围与局限、质量保障表、常见问题、引用方式
+
+### 变更
+
+- 示例数据集由 12 条扩充至 24 条，覆盖城市由 6 座增至 8 座（新增南京）
+- `docs/data-schema.md` 增加常见错误对照表与 JSON Schema 说明
+
 ## [0.1.0] - 2026-12-14
 
 ### 新增
