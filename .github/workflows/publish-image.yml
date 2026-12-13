@@ -1,0 +1,44 @@
+name: publish-image
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      # 与 validate-data 一致：不依赖 actions/checkout，直接拉取 main 分支快照
+      - name: 拉取仓库快照
+        run: |
+          curl -sSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/refs/heads/main" -o repo.tgz
+          mkdir -p src && tar xzf repo.tgz -C src --strip-components=1
+
+      - name: 构建镜像
+        working-directory: src
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY}"
+          docker build \
+            --label "org.opencontainers.image.version=${GITHUB_REF_NAME}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            -t "${IMAGE}:${GITHUB_REF_NAME}" \
+            -t "${IMAGE}:latest" \
+            .
+
+      - name: 冒烟测试
+        run: |
+          docker run --rm "ghcr.io/${GITHUB_REPOSITORY}:latest" --city 广州 --limit 3
+
+      - name: 登录 GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: 推送镜像
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY}"
+          docker push "${IMAGE}:${GITHUB_REF_NAME}"
+          docker push "${IMAGE}:latest"
