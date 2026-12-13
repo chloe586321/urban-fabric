@@ -1,2 +1,23 @@
-*.agdai
-**/MAlonzo/**
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 原始数据与导出物（不入库）
+data/raw/
+data/export/
+*.tmp
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 本地配置与密钥
+.env
+*.local.json
