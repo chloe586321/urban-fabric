@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chloe586321/urban-fabric/data/schema.json",
+  "title": "建筑记录 BuildingRecord",
+  "description": "urban-fabric 主表的单条记录定义。CSV 中每个数据行对应一个对象，字段名与列名一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "city", "name", "type", "lat", "lon", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "全局唯一标识，建议 城市缩写-序号",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,15}$",
+      "examples": ["B001", "GZ-014"]
+    },
+    "city": {
+      "type": "string",
+      "description": "城市名，中文，不含「市」后缀",
+      "minLength": 1,
+      "examples": ["广州"]
+    },
+    "name": {
+      "type": "string",
+      "description": "建筑中文全称，不使用俗称",
+      "minLength": 1
+    },
+    "name_en": {
+      "type": "string",
+      "description": "英文名或拼音，无官方英文名时留空"
+    },
+    "type": {
+      "type": "string",
+      "description": "建筑类型，单值",
+      "enum": ["地标", "历史", "住宅", "商业", "公共", "工业", "交通"]
+    },
+    "year_built": {
+      "type": "integer",
+      "description": "建成年份；未知填 0。下限 1000 用于容纳历史建筑",
+      "minimum": 0,
+      "maximum": 2100
+    },
+    "height_m": {
+      "type": "number",
+      "description": "结构高度（米），不含天线；非高层填 0",
+      "minimum": 0
+    },
+    "lat": {
+      "type": "number",
+      "description": "纬度，WGS-84 十进制度",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lon": {
+      "type": "number",
+      "description": "经度，WGS-84 十进制度",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "tags": {
+      "type": "string",
+      "description": "分号分隔的标签，如「现代主义;钢结构」",
+      "pattern": "^[^;]+(;[^;]+)*$"
+    },
+    "status": {
+      "type": "string",
+      "description": "现状",
+      "enum": ["在用", "改建", "拆除", "规划"]
+    },
+    "source": {
+      "type": "string",
+      "description": "来源简称或 URL；正式数据建议必填"
+    }
+  }
+}
