@@ -125,7 +125,7 @@ B002  广州  中山纪念堂  历史  1931  49       23.129,113.264
 | 环节 | 手段 | 位置 |
 |---|---|---|
 | 字段与取值 | `validate.py` 逐行校验，输出行号与原因 | `scripts/validate.py` |
-| 逻辑正确性 | 7 组单元测试覆盖重复 id、非法枚举、坐标越界、缺列等 | `tests/test_validate.py` |
+| 逻辑正确性 | 14 个单元测试覆盖重复 id、非法枚举、坐标越界、年代与高度边界、缺列与多余列 | `tests/test_validate.py` |
 | 持续集成 | push / PR 触发，快照拉取后先校验再跑测试 | `.github/workflows/validate-data.yml` |
 
 校验失败输出示例：

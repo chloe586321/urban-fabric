@@ -7,7 +7,7 @@
 ### 新增
 
 - 机器可读 schema `data/schema.json`（JSON Schema draft-07），描述单条记录的类型、枚举与取值范围
-- 单元测试 `tests/test_validate.py`：12 个用例，覆盖重复 id、空 id、非法枚举、坐标越界、年代越界、高度异常、缺列与多余列
+- 单元测试 `tests/test_validate.py`：14 个用例，覆盖重复 id、空 id、非法枚举、坐标越界、年代越界、高度异常、缺列与多余列
 - CI 增加测试步骤，校验与测试串行执行，任一失败即阻断
 - 工程配套：`pyproject.toml`（元数据与 Python 版本约束）、`CITATION.cff`（引用格式）、`SECURITY.md`（安全与敏感数据处理）、`CODE_OF_CONDUCT.md`（行为准则）
 - 协作配套：`.github/PULL_REQUEST_TEMPLATE.md`、Issue 表单（问题反馈 / 功能建议）
