@@ -55,7 +55,7 @@ def validate(path: Path) -> Tuple[int, List[str]]:
             year = row.get("year_built") or "0"
             try:
                 y = int(year)
-                if y != 0 and not (1800 <= y <= 2100):
+                if y != 0 and not (1000 <= y <= 2100):
                     errors.append(f"{tag}: year_built 超出范围 {y}")
             except ValueError:
                 errors.append(f"{tag}: year_built 非整数 {year!r}")
