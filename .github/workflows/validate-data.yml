@@ -5,14 +5,19 @@ on:
     paths:
       - "data/**"
       - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate-data.yml"
   pull_request:
     paths:
       - "data/**"
       - "scripts/**"
+      - "tests/**"
+
+permissions:
+  contents: read
 
 jobs:
-  validate:
+  validate-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-python@v5
@@ -28,3 +33,7 @@ jobs:
       - name: 校验示例数据
         working-directory: src
         run: python scripts/validate.py data/samples/buildings.csv
+
+      - name: 运行单元测试
+        working-directory: src
+        run: python -m unittest discover -s tests -v
