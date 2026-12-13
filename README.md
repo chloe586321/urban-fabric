@@ -49,13 +49,15 @@
 │   └── test_validate.py         # 校验逻辑的单元测试
 ├── .github/
 │   ├── workflows/
-│   │   └── validate-data.yml    # CI：校验 + 测试
+│   │   ├── validate-data.yml    # CI：校验 + 测试
+│   │   └── publish-image.yml    # 发布 Release 时构建并推送镜像
 │   ├── ISSUE_TEMPLATE/
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── CHANGELOG.md
 ├── CITATION.cff
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── Dockerfile
 ├── ROADMAP.md
 ├── SECURITY.md
 ├── LICENSE
@@ -92,6 +94,23 @@ B002  广州  中山纪念堂  历史  1931  49       23.129,113.264
 
 共 24 条
 ```
+
+### 容器运行
+
+不想装 Python 时，直接用镜像跑查询（每次发布 Release 自动构建，平台 `linux/amd64`）：
+
+```bash
+# 拉取并查询
+docker run --rm ghcr.io/chloe586321/urban-fabric:latest --city 广州
+
+# 过滤类型与高度
+docker run --rm ghcr.io/chloe586321/urban-fabric:latest --type 地标 --min-height 100
+
+# 挂载自己的数据文件
+docker run --rm -v "$PWD/samples:/data" ghcr.io/chloe586321/urban-fabric:latest --file /data/buildings.csv --city 上海
+```
+
+镜像入口即 `examples/query.py`，容器内以非 root 用户运行、不写任何状态；校验与测试请用源码方式执行。
 
 ## 数据规范
 

@@ -4,7 +4,7 @@ title: "城市结构 · Urban Fabric：城市建筑字段规范与示例数据�
 type: dataset
 authors:
   - name: chloe586321
-version: 0.1.1
+version: 0.2.0
 date-released: 2026-12-14
 license: Apache-2.0
 url: https://github.com/chloe586321/urban-fabric

@@ -2,6 +2,19 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0] - 2026-12-14
+
+### 新增
+
+- 容器镜像：`Dockerfile` 把查询 CLI 打包为可直接运行的镜像，入口即 `examples/query.py`，非 root 用户运行
+- 发布工作流 `.github/workflows/publish-image.yml`：发布 Release 时自动构建、冒烟测试并推送 `ghcr.io/chloe586321/urban-fabric`
+- `.dockerignore`：控制构建上下文，排除版本库与协作文件
+- README 增加「容器运行」用法，目录树补充构建文件
+
+### 变更
+
+- 版本号统一升至 `0.2.0`（`pyproject.toml`、`CITATION.cff`）
+
 ## [0.1.1] - 2026-12-14
 
 ### 新增
