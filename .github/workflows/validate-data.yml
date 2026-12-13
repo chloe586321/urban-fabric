@@ -15,11 +15,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      # 不依赖 actions/checkout：直接拉取 main 分支快照，避免 checkout 对提交引用的强依赖
+      - name: 拉取仓库快照
+        run: |
+          curl -sSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/refs/heads/main" -o repo.tgz
+          mkdir -p src && tar xzf repo.tgz -C src --strip-components=1
+
       - name: 校验示例数据
+        working-directory: src
         run: python scripts/validate.py data/samples/buildings.csv
