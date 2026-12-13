@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 字段口径与提交规范
+    url: https://github.com/chloe586321/urban-fabric/blob/main/CONTRIBUTING.md
+    about: 提交数据或代码前请先阅读，含坐标系与命名硬性约束
+  - name: 安全与敏感问题
+    url: https://github.com/chloe586321/urban-fabric/blob/main/SECURITY.md
+    about: 涉及脚本漏洞或敏感数据时，请勿公开提交 Issue

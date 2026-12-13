@@ -1,0 +1,50 @@
+name: 数据或工具问题
+description: 报告一条错误的建筑数据，或脚本运行异常
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认已按 `docs/data-schema.md` 的口径核对字段，避免口径差异被当成错误。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 具体哪里不对，期望是什么。
+      placeholder: 例如：B018 天坛的高度填成了 38，实际应记录为 0（非高层）。
+    validations:
+      required: true
+
+  - type: input
+    id: record-id
+    attributes:
+      label: 涉及条目 id
+      description: 数据问题请填 `id` 字段，多个用逗号分隔；脚本问题可留空。
+      placeholder: B018
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤（脚本问题）
+      description: 执行的命令与报错输出，原样粘贴即可。
+      render: shell
+      placeholder: |
+        python scripts/validate.py data/samples/buildings.csv
+        校验失败：……
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: Windows 11 / Python 3.11
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已检索现有 Issue，没有重复反馈
+          required: true
+        - label: 我已在本地运行过校验脚本，并附上了输出

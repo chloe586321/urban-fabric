@@ -1,0 +1,43 @@
+name: 功能或数据补充建议
+description: 建议新增字段、城市数据、工具能力
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 涉及范围
+      options:
+        - 数据补充（新增城市或建筑条目）
+        - 字段与 schema（新增或调整字段）
+        - 工具与脚本（查询、校验、导入）
+        - 文档与流程
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 场景与动机
+      description: 现在遇到了什么不便，改动后解决什么问题。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 尽量具体：新增哪些字段、口径是什么、是否影响既有数据。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: 是否影响既有数据兼容性
+      options:
+        - 否，纯新增
+        - 是，需要迁移既有数据
+        - 不确定
+    validations:
+      required: true
