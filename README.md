@@ -30,6 +30,7 @@
 ├── .github/workflows/
 │   └── validate-data.yml        # CI：每次提交自动校验数据
 ├── CONTRIBUTING.md
+├── CHANGELOG.md
 ├── ROADMAP.md
 ├── LICENSE
 └── README.md
